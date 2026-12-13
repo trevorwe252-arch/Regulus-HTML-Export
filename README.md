@@ -27,7 +27,7 @@ Works on **desktop and mobile**, including a native share sheet on iOS.
 
 ## Usage
 
-1. Open a note, then run **Export to single HTML** from:
+1. Open a note, then run **Export to Regulus HTML** from:
    - the command palette,
    - the file explorer / tab context menu, or
    - the editor context menu.
@@ -36,9 +36,9 @@ Works on **desktop and mobile**, including a native share sheet on iOS.
 
 | Platform | Actions |
 |---|---|
-| Windows / macOS / Linux | **Save…** — choose a location, then **Show in folder** |
+| Windows / macOS / Linux | **Download** — starts a browser-managed download; the browser chooses the download location |
 | iOS / iPadOS | **Share** — hands the file to the native share sheet (AirDrop, Messages, Files, …) |
-| Android | **Save to shared folder** — writes to `Download/Obsidian HTML/` and copies the path, so you can open and share it from your file manager |
+| Android | **Save to shared folder** — writes to `Download/Regulus HTML/` and copies the path, so you can open and share it from your file manager |
 
 ### Additional commands
 
@@ -63,7 +63,7 @@ The community directory scan flags the capabilities below. Here is what each one
 
 | Capability | Why |
 |---|---|
-| **Filesystem outside the vault** | Only on desktop, and only after you pick a location in the save dialog — the file you asked for is written with Node's `fs`. Obsidian has no API for writing outside the vault. On Android the same role is played by the Capacitor `Filesystem` bridge, writing to `Download/Obsidian HTML/`. |
+| **Filesystem outside the vault / downloads** | On desktop, the plugin creates a self-contained HTML `Blob` and triggers a standard browser download; the browser manages the destination. It does not use Node.js or Electron APIs. On Android, the Capacitor `Filesystem` bridge writes to `Download/Regulus HTML/` when you choose the shared-folder action. |
 | **Clipboard** | Write only, never read. The saved path is copied so you can paste it into a file manager, and the diagnostics command copies its report. |
 | **Local storage** | The plugin stores nothing. It reads the app's own language setting as a fallback when the locale isn't otherwise available. The exported page uses `localStorage` for its theme and reading progress, but that runs in the exported file — not inside Obsidian. Browser behavior for local `file://` pages varies, so progress may not persist in every browser or after moving the file. |
 | **Reading your CSS snippets** | Read only, at export time, from `<vault>/.obsidian/snippets/`. Only snippets you have enabled are considered, and only the ones whose selectors match the note being exported are copied into that file. `@import` rules and non-`data:` `url()` references are stripped so the result stays self-contained. Nothing is written back, and no other part of your config is read. |
@@ -84,9 +84,8 @@ The plugin is a single plain-JavaScript file — no build step. Clone the repo, 
 
 Two platform notes for contributors:
 
-- Desktop-only features (save dialog, "Show in folder") are gated behind `Platform.isDesktopApp`.
+- Desktop export uses the standard browser download API; no Node.js or Electron modules are required.
 - Android file access uses the Capacitor `Filesystem` bridge exposed by the Obsidian mobile app, feature-detected at runtime. When it's absent the plugin degrades to preview-only.
-
 ## Acknowledgements
 
 This plugin bundles or references the following third-party work. The same notices are embedded in every exported HTML file.

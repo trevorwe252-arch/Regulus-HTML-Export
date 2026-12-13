@@ -3,7 +3,7 @@
   "name": "Regulus HTML Export",
   "version": "1.0.0",
   "minAppVersion": "0.15.0",
-  "description": "Export a note as one self-contained HTML file that works offline. Preview it, then share or save.",
+  "description": "Export notes as self-contained HTML files for offline viewing and sharing.",
   "author": "Regulus",
   "authorUrl": "https://github.com/trevorwe252-arch",
   "isDesktopOnly": false

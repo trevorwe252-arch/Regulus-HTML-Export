@@ -16,7 +16,7 @@ const EXPORT_CACHE_DIR = 'regulus-html-export';
 
 // 공유 시트를 띄울 수 없는 기기에서 산출물을 떨어뜨리는 공용 폴더. 다운로드 폴더 안에 한 겹
 // 더 두는 것은 파일 관리자에서 찾는 비용 때문이다 — 다운로드 루트에 섞이면 다시 못 찾는다.
-const PUBLIC_DROP_DIR = 'Download/Obsidian HTML';
+const PUBLIC_DROP_DIR = 'Download/Regulus HTML';
 
 // 본문 서체 스택 — 내보낸 페이지의 CSS 와 임시 렌더링 컨테이너가 **같은 값**을 써야 한다.
 // Mermaid 는 렌더 시점에 글자 폭을 재서 노드 상자 크기를 SVG 에 굽는데, 잰 폰트와 그리는 폰트가
@@ -50,21 +50,17 @@ const STRINGS = {
     failed: (msg) => `Failed: ${msg}`,
 
     btnShare: 'Share',
-    btnSave: 'Save…',
+    btnDownload: 'Download',
+    downloadStarted: 'Download started. Check your browser downloads.',
+    downloadFailed: (why) => `Could not start the download (${why}).`,
     btnPublic: 'Save to shared folder',
     btnCopyPath: 'Copy path',
-    btnRevealMac: 'Show in Finder',
-    btnReveal: 'Show in folder',
 
     sharedNoTrace: 'Handed to the share sheet. Nothing was written to your vault.',
     shared: 'Handed to the share sheet.',
     noShareBridge: 'This app does not expose a share sheet.',
     shareTempFailed: (why) => `Could not create the temporary file to share (${why}).`,
     shareFailed: (why) => `Could not open the share sheet (${why}).`,
-
-    saved: 'Saved.',
-    revealed: 'Opened in your file manager.',
-    revealFailed: (why) => `Could not open the file manager (${why}). Open the path above yourself.`,
     savedAndCopied: 'Saved, and the path is on your clipboard. Open it in your file manager to share.',
     savedNoClipboard: 'Saved. The clipboard is unavailable, so select the path below by hand.',
     publicWriteFailed: (why) => `Could not write to the shared folder (${why}).`,
@@ -78,11 +74,6 @@ const STRINGS = {
     sweepMore: (n) => `… and ${n} more`,
     sweepSkipped: (n) => `${n} .html file(s) not made by this plugin were left alone.`,
     sweepFailed: (n, list) => `${n} failed: ${list}`,
-
-    saveDialogUnavailable: 'This device cannot show a save dialog, and there is no safe place to write. Use Share or the shared folder instead.',
-    saveDialogTitle: 'Export to Regulus HTML',
-    filterHtml: 'HTML files',
-    filterAll: 'All files',
 
     present: 'yes',
     absent: 'no',
@@ -130,7 +121,7 @@ const STRINGS = {
   },
 
   ko: {
-    cmdExport: 'HTML로 내보내기',
+    cmdExport: 'Regulus HTML로 내보내기',
     cmdDiagnose: '모바일 공유 수단 진단',
     cmdSweep: '볼트에 남은 내보낸 HTML 정리',
     converting: (name) => `'${name}' HTML 변환 중…`,
@@ -146,21 +137,17 @@ const STRINGS = {
     failed: (msg) => `실패: ${msg}`,
 
     btnShare: '공유',
-    btnSave: '저장…',
+    btnDownload: '다운로드',
+    downloadStarted: '다운로드를 시작했습니다. 브라우저 다운로드 목록을 확인하세요.',
+    downloadFailed: (why) => `다운로드를 시작하지 못했습니다 (${why}).`,
     btnPublic: '공용 폴더에 저장',
     btnCopyPath: '경로 복사',
-    btnRevealMac: 'Finder 에서 보기',
-    btnReveal: '폴더에서 보기',
 
     sharedNoTrace: '공유 시트로 넘겼습니다. 볼트에는 아무것도 남지 않았습니다.',
     shared: '공유 시트로 넘겼습니다.',
     noShareBridge: '이 앱은 공유 시트를 열어 주지 않습니다.',
     shareTempFailed: (why) => `공유용 임시 파일을 만들지 못했습니다 (${why}).`,
     shareFailed: (why) => `공유 시트를 띄우지 못했습니다 (${why}).`,
-
-    saved: '저장했습니다.',
-    revealed: '파일 관리자에서 열었습니다.',
-    revealFailed: (why) => `파일 관리자를 열지 못했습니다 (${why}). 위 경로를 직접 여세요.`,
     savedAndCopied: '저장하고 경로를 복사했습니다. 파일 관리자에서 열어 공유하세요.',
     savedNoClipboard: '저장했습니다. 클립보드를 쓸 수 없어 경로는 아래에서 직접 고르세요.',
     publicWriteFailed: (why) => `공용 폴더에 쓰지 못했습니다 (${why}).`,
@@ -174,11 +161,6 @@ const STRINGS = {
     sweepMore: (n) => `… 그리고 ${n}개 더`,
     sweepSkipped: (n) => `내보낸 것이 아닌 .html ${n}개는 그대로 뒀습니다.`,
     sweepFailed: (n, list) => `실패 ${n}개: ${list}`,
-
-    saveDialogUnavailable: '이 기기에서는 저장 위치를 물을 수 없고, 안전하게 쓸 자리도 없습니다. 공유나 공용 폴더를 쓰세요.',
-    saveDialogTitle: 'HTML로 내보내기',
-    filterHtml: 'HTML 파일',
-    filterAll: '모든 파일',
 
     present: '있음',
     absent: '없음',
@@ -369,7 +351,7 @@ class ExportPreviewModal extends Modal {
 }
 
 /**
- * SingleHtmlExportPlugin
+ * RegulusHtmlExportPlugin
  * 옵시디언 마크다운 문서를 Jelly-UI 테마가 적용된 오프라인 단일 HTML 파일로 내보내는 플러그인
  *
  * 기능이 다 살아 있나를 가르는 것은 **OS 가 아니라 여는 뷰어**다 — 그 뷰어가 JS 를 돌리는가.
@@ -381,7 +363,7 @@ class ExportPreviewModal extends Modal {
  * 이 파일의 주석은 «왜 이 제약이 있나»만 담는다. 대부분은 실제로 한 번 밟은 자리이므로,
  * 근거 없이 「정리」하면 그 결함이 그대로 돌아온다.
  */
-class SingleHtmlExportPlugin extends Plugin {
+class RegulusHtmlExportPlugin extends Plugin {
   async onload() {
     // 1. 파일 탐색기 / 탭 우클릭 메뉴 등록
     this.registerEvent(
@@ -524,7 +506,7 @@ class SingleHtmlExportPlugin extends Plugin {
       //    «할 수 있는가»를 물어 정한다 — 여기서 OS 로 갈라 두면 또 목록이 된다).
       new ExportPreviewModal(this, { file: file, title: documentTitle, fullHtml: fullHtml }).open();
     } catch (err) {
-      console.error('[SingleHtmlExport] Export error:', err);
+      console.error('[RegulusHtmlExport] Export error:', err);
       new Notice(t('exportFailed', err.message), 8000);
     } finally {
       // 리소스 및 임시 DOM 정리
@@ -579,7 +561,7 @@ class SingleHtmlExportPlugin extends Plugin {
    *
    * OS 로 분기하지 않는다 — 「iOS 면 공유」로 적으면 시트가 막힌 iOS 에서 죽은 버튼이 남고,
    * 「안드로이드면 폴더 저장」으로 적으면 브리지가 열리는 날 그대로 낡는다. 수단의 존재를
-   * 직접 물으면 결과적으로 같은 배치가 나오면서(iOS=공유 · 데스크톱=저장·폴더 열기 ·
+   * 직접 물으면 같은 배치가 나오면서(iOS=공유 · 데스크톱=브라우저 다운로드 ·
    * 안드로이드=공용 폴더+경로) 환경이 바뀌어도 따라간다.
    *
    * **볼트 저장은 목록에 없다**(2026-08-23 제거). 어디서나 되기는 하지만 파일 탐색기가
@@ -594,8 +576,8 @@ class SingleHtmlExportPlugin extends Plugin {
     if (canShare) {
       targets.push({ id: 'share', label: t('btnShare'), run: (o) => this.actionShare(o) });
     }
-    if (this.isDesktop()) {
-      targets.push({ id: 'save-dialog', label: t('btnSave'), run: (o) => this.actionSaveWithDialog(o) });
+    if (Platform.isDesktopApp) {
+      targets.push({ id: 'download', label: t('btnDownload'), run: (o) => this.actionDownload(o) });
     }
     // 공용 폴더는 **시트가 없을 때의 우회로**다. 시트가 되는 환경에서 같이 내놓으면 더 나쁜
     // 길(파일 관리자에서 직접 찾아 다시 공유)을 나란히 권하는 셈이고, iOS 처럼 사용자가
@@ -620,11 +602,6 @@ class SingleHtmlExportPlugin extends Plugin {
     return typeof this.capacitorPlugins()?.Share?.share === 'function';
   }
 
-  /** 저장 다이얼로그와 파일 관리자를 부를 수 있는 환경인가 */
-  isDesktop() {
-    return Platform.isDesktopApp && typeof window.require === 'function';
-  }
-
   /** 다른 앱이 볼 수 있는 자리에 쓸 수단이 있나 */
   hasPublicFolder() {
     return typeof this.capacitorPlugins()?.Filesystem?.writeFile === 'function';
@@ -646,7 +623,7 @@ class SingleHtmlExportPlugin extends Plugin {
     } catch (e) {
       // 시트를 닫은 것과 실패한 것을 Web Share API 는 구분해 주지 않는다. 브리지로 한 번 더 본다.
       // 사용자가 그냥 닫은 것일 수 있어 경고로 올리지 않는다 — 콘솔은 기본적으로 오류만 보여야 한다.
-      console.debug('[SingleHtmlExport] navigator.share:', e);
+      console.debug('[RegulusHtmlExport] navigator.share:', e);
     }
 
     const Share = this.capacitorPlugins()?.Share;
@@ -687,41 +664,24 @@ class SingleHtmlExportPlugin extends Plugin {
     return { id: 'public', label: t('btnPublic'), run: (o) => this.actionSaveToPublic(o) };
   }
 
-  /** 데스크톱 저장 — 위치를 묻고, 저장한 뒤에야 「폴더에서 보기」가 뜻을 갖는다 */
-  async actionSaveWithDialog({ file, fullHtml }) {
-    const asked = await this.promptSavePath(`${file.basename}.html`);
-    // 「사용자가 닫았다」와 「물어볼 수단이 없다」를 구별한다. 둘을 null 하나로 합쳐 두면
-    // 다이얼로그를 못 띄운 환경에서 **사용자가 취소한 것으로 보고**하게 된다(0.9.1 까지 그랬다).
-    if (asked.status === 'cancelled') return null;
-    if (asked.status === 'unavailable') return { error: t('saveDialogUnavailable') };
+  /** 데스크톱 다운로드 — 파일 시스템 API 없이 브라우저 다운로드 기능을 사용한다 */
+  actionDownload({ file, fullHtml }) {
+    const fileName = `${file.basename}.html`;
+    const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
 
-    const savePath = asked.path;
-    const fs = window.require('fs');
-    await fs.promises.writeFile(savePath, fullHtml, 'utf8');
-    return {
-      message: t('saved'),
-      displayPath: savePath,
-      followUp: {
-        id: 'reveal',
-        // 맥은 Finder, 윈도우는 탐색기 — 이름을 맞춰 준다(없으면 중립 표현).
-        label: (typeof process !== 'undefined' && process.platform) === 'darwin' ? t('btnRevealMac') : t('btnReveal'),
-        run: () => this.actionReveal(savePath)
-      }
-    };
-  }
-
-  /** 저장한 파일을 파일 관리자에서 선택된 채로 띄운다 */
-  async actionReveal(savePath) {
     try {
-      window.require('electron').shell.showItemInFolder(savePath);
-      return { message: t('revealed'), displayPath: savePath };
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = fileName;
+      anchor.style.display = 'none';
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      return { message: t('downloadStarted') };
     } catch (e) {
-      // 옵시디언 내부 경로로 한 번 더 — 판이 바뀌어 electron 모듈 모양이 달라질 수 있다.
-      if (typeof this.app.showInFolder === 'function') {
-        this.app.showInFolder(savePath);
-        return { message: t('revealed'), displayPath: savePath };
-      }
-      return { error: t('revealFailed', e?.message || e?.name) };
+      return { error: t('downloadFailed', e?.message || e?.name || 'Error') };
     }
   }
 
@@ -893,7 +853,7 @@ class SingleHtmlExportPlugin extends Plugin {
       }
     }
 
-    console.log('[SingleHtmlExport] swept\n' + moved.join('\n'));
+    console.log('[RegulusHtmlExport] swept\n' + moved.join('\n'));
     const lines = [t('sweepMoved', moved.length), ...moved.slice(0, 8)];
     if (moved.length > 8) lines.push(t('sweepMore', moved.length - 8));
     if (skipped.length) lines.push(t('sweepSkipped', skipped.length));
@@ -932,7 +892,7 @@ class SingleHtmlExportPlugin extends Plugin {
       `adapter.getFullPath: ${typeof this.app.vault.adapter?.getFullPath}`
     ];
     const text = lines.join('\n');
-    console.log('[SingleHtmlExport] share capabilities\n' + text);
+    console.log('[RegulusHtmlExport] share capabilities\n' + text);
     try {
       await navigator.clipboard.writeText(text);
       lines.push(t('copiedToClipboard'));
@@ -1008,49 +968,12 @@ class SingleHtmlExportPlugin extends Plugin {
           }
         }
       } catch (e) {
-        console.warn('[SingleHtmlExport] Mermaid direct render fallback error:', e);
+        console.warn('[RegulusHtmlExport] Mermaid direct render fallback error:', e);
       }
     }
 
     // Obsidian 이 만든 블록을 보존한 경우와 직접 SVG 로 바꾼 경우 모두 마지막에 한 번 더 걷는다.
     removePeleZoomControls();
-  }
-
-  /**
-   * 저장 경로 선택 다이얼로그 (Electron dialog 연동).
-   *
-   * 세 결과를 **구별해서** 돌려준다 — `ok`(경로 있음) · `cancelled`(사용자가 닫음) ·
-   * `unavailable`(물어볼 수단이 없음). 뒤의 둘을 하나로 합치면 호출부가 「취소했습니다」로
-   * 뭉쳐 보고하게 되고, 사용자는 자기가 누른 적 없는 취소를 통보받는다.
-   */
-  async promptSavePath(defaultFileName) {
-    try {
-      if (typeof window.require === 'function') {
-        const electron = window.require('electron');
-        const dialog = electron.remote ? electron.remote.dialog : electron.dialog;
-        if (dialog && typeof dialog.showSaveDialog === 'function') {
-          const result = await dialog.showSaveDialog({
-            title: t('saveDialogTitle'),
-            defaultPath: defaultFileName,
-            filters: [
-              { name: t('filterHtml'), extensions: ['html'] },
-              { name: t('filterAll'), extensions: ['*'] }
-            ]
-          });
-          if (result.canceled || !result.filePath) return { status: 'cancelled' };
-          return { status: 'ok', path: result.filePath };
-        }
-      }
-    } catch (e) {
-      console.warn('[SingleHtmlExport] Electron dialog error:', e);
-    }
-
-    // 대비책: 다이얼로그를 못 띄웠으니 볼트 루트 경로를 쓴다. `getFullPath` 가 없으면
-    // 상대경로가 되는데, 그때 fs 가 쓰는 기준 디렉터리는 옵시디언의 작업 디렉터리라
-    // 어디에 생길지 알 수 없다 — 그런 저장은 하지 않고 「수단 없음」으로 올린다.
-    const adapter = this.app.vault.adapter;
-    if (typeof adapter.getFullPath !== 'function') return { status: 'unavailable' };
-    return { status: 'ok', path: adapter.getFullPath(defaultFileName) };
   }
 
   /**
@@ -1073,10 +996,10 @@ class SingleHtmlExportPlugin extends Plugin {
           img.removeAttribute('srcset');
         } else if (!/^https?:\/\//.test(src)) {
           // 볼트 안 이미지인데 못 찾았다 = 내보낸 파일에서 깨진다. 조용히 넘기지 않는다.
-          console.warn('[SingleHtmlExport] could not resolve a vault image, left as-is:', src);
+          console.warn('[RegulusHtmlExport] could not resolve a vault image, left as-is:', src);
         }
       } catch (err) {
-        console.warn(`[SingleHtmlExport] Failed to embed image (${src}):`, err);
+        console.warn(`[RegulusHtmlExport] Failed to embed image (${src}):`, err);
       }
     }
   }
@@ -3616,4 +3539,4 @@ ${this.getClientScripts(progressDocumentId)}
   }
 }
 
-module.exports = SingleHtmlExportPlugin;
+module.exports = RegulusHtmlExportPlugin;
