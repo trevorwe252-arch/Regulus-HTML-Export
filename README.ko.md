@@ -1,4 +1,4 @@
-# Single HTML Export
+# Regulus HTML Export
 
 문서 하나를 **완전히 독립된 단일 HTML 파일**로 내보냅니다 — 인터넷도, 첨부 폴더도, 외부 의존성도 필요 없습니다. 어디서든 열리고, 누구에게든 보낼 수 있습니다.
 
@@ -72,15 +72,15 @@ iOS 파일 앱 미리보기나 단순 HTML 뷰어 앱은 JavaScript를 실행하
 
 ## 설치
 
-**커뮤니티 플러그인 목록에서** (승인 후): 설정 → 커뮤니티 플러그인 → 탐색 → "Single HTML Export" 검색.
+**커뮤니티 플러그인 목록에서** (승인 후): 설정 → 커뮤니티 플러그인 → 탐색 → "Regulus HTML Export" 검색.
 
-**BRAT으로**: [BRAT](https://github.com/TfTHacker/obsidian42-brat)에 `DDEOK/Obsidian-Single-HTML-Export` 추가.
+**BRAT으로**: [BRAT](https://github.com/TfTHacker/obsidian42-brat)에 `trevorwe252-arch/Obsidian-Single-HTML-Export` 추가.
 
-**수동으로**: [최신 릴리스](https://github.com/DDEOK/Obsidian-Single-HTML-Export/releases)에서 `main.js`, `manifest.json`, `styles.css`를 받아 `<볼트>/.obsidian/plugins/single-html-export/` 에 넣습니다.
+**수동으로**: [최신 릴리스](https://github.com/trevorwe252-arch/Obsidian-Single-HTML-Export/releases)에서 `main.js`, `manifest.json`, `styles.css`를 받아 `<볼트>/.obsidian/plugins/regulus-html-export/` 에 넣습니다.
 
 ## 개발
 
-빌드 단계 없는 순수 JavaScript 파일 하나입니다. 저장소를 클론해 `main.js`를 고친 뒤, `main.js`·`manifest.json`·`styles.css`를 `<볼트>/.obsidian/plugins/single-html-export/` 에 복사하고 플러그인을 다시 로드하면 됩니다.
+빌드 단계 없는 순수 JavaScript 파일 하나입니다. 저장소를 클론해 `main.js`를 고친 뒤, `main.js`·`manifest.json`·`styles.css`를 `<볼트>/.obsidian/plugins/regulus-html-export/` 에 복사하고 플러그인을 다시 로드하면 됩니다.
 
 기여자를 위한 플랫폼 노트 둘:
 
@@ -99,4 +99,4 @@ iOS 파일 앱 미리보기나 단순 HTML 뷰어 앱은 JavaScript를 실행하
 
 ## 라이선스
 
-[MIT](LICENSE) © [DDEOK](https://github.com/DDEOK)
+[MIT](LICENSE) 라이선스로 배포합니다. 이 프로젝트는 [DDEOK의 원본 Single HTML Export](https://github.com/DDEOK/Obsidian-Single-HTML-Export)을 기반으로 한 파생 프로젝트이며, 원저작권 표기는 라이선스 파일에 보존되어 있습니다.

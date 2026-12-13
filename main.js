@@ -12,7 +12,7 @@ const ICON_CHEVRON = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height=
 const ICON_EXPAND = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>';
 
 // 모바일 공유용 임시 사본을 두는 앱 캐시 안의 폴더. 폴더로 묶어야 다음 실행에서 통째로 치울 수 있다.
-const EXPORT_CACHE_DIR = 'single-html-export';
+const EXPORT_CACHE_DIR = 'regulus-html-export';
 
 // 공유 시트를 띄울 수 없는 기기에서 산출물을 떨어뜨리는 공용 폴더. 다운로드 폴더 안에 한 겹
 // 더 두는 것은 파일 관리자에서 찾는 비용 때문이다 — 다운로드 루트에 섞이면 다시 못 찾는다.
@@ -34,7 +34,7 @@ const BODY_FONT_STACK =
  */
 const STRINGS = {
   en: {
-    cmdExport: 'Export to single HTML',
+    cmdExport: 'Export to Regulus HTML',
     cmdDiagnose: 'Diagnose export options',
     cmdSweep: 'Clean up exported HTML in the vault',
     converting: (name) => `Rendering '${name}' to HTML…`,
@@ -80,7 +80,7 @@ const STRINGS = {
     sweepFailed: (n, list) => `${n} failed: ${list}`,
 
     saveDialogUnavailable: 'This device cannot show a save dialog, and there is no safe place to write. Use Share or the shared folder instead.',
-    saveDialogTitle: 'Export to single HTML',
+    saveDialogTitle: 'Export to Regulus HTML',
     filterHtml: 'HTML files',
     filterAll: 'All files',
 
@@ -418,7 +418,7 @@ class SingleHtmlExportPlugin extends Plugin {
 
     // 3. 커맨드 팔레트 등록
     this.addCommand({
-      id: 'export-current-file-to-single-html',
+      id: 'export-current-file-to-regulus-html',
       name: t('cmdExport'),
       checkCallback: (checking) => {
         const activeFile = this.app.workspace.getActiveFile();
@@ -478,7 +478,7 @@ class SingleHtmlExportPlugin extends Plugin {
 
       // 2. 임시 렌더링 컨테이너 생성 및 마운트 (BBox 측정 및 Mermaid/MathJax 렌더링에 필수)
       container = document.createElement('div');
-      container.className = 'markdown-rendered single-html-export-temp';
+      container.className = 'markdown-rendered regulus-html-export-temp';
       container.style.visibility = 'hidden';
       container.style.position = 'fixed';
       container.style.top = '-9999px';
@@ -842,7 +842,7 @@ class SingleHtmlExportPlugin extends Plugin {
    * 볼트를 훑어 **이 플러그인이 만든** .html 만 걷어낸다.
    *
    * 남의 파일을 지우지 않는 근거는 이름이 아니라 내용이다 — 내보낸 문서는 머리에
-   * `<meta name="generator" content="single-html-export …">` 를 달고 있어서, 그 표시가 없는
+   * `<meta name="generator" content="regulus-html-export …">` 또는 이전 버전의 `single-html-export` 표시를 달고 있어서, 그 표시가 없는
    * .html(직접 만든 페이지·클리핑 첨부)은 손대지 않는다. 지우는 것도 삭제가 아니라 볼트 안
    * 로컬 휴지통으로 옮기는 것이라, 잘못 걸려도 되돌릴 수 있다.
    */
@@ -856,7 +856,7 @@ class SingleHtmlExportPlugin extends Plugin {
       for (const path of listing.files || []) {
         if (!path.toLowerCase().endsWith('.html')) continue;
         const body = await adapter.read(path);
-        if (body.includes('name="generator" content="single-html-export')) found.push(path);
+        if (body.includes('name="generator" content="regulus-html-export') || body.includes('name="generator" content="single-html-export')) found.push(path);
         else skipped.push(path);
       }
       for (const sub of listing.folders || []) {
@@ -1616,7 +1616,7 @@ ${list} {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="generator" content="single-html-export v${this.escapeHtml(version)}">
+  <meta name="generator" content="regulus-html-export v${this.escapeHtml(version)}">
   <!-- Third-party notices for what is inlined in this file:
        · Lucide (ISC) https://lucide.dev — icon artwork. (c) Lucide Icons and Contributors;
          Feather-derived parts (c) Cole Bemis (MIT).
@@ -1636,7 +1636,7 @@ ${this.getJellyStyles()}
       </div>
       <div class="doc-meta">
         <span>${t('docExportedAt')}: ${now}</span>
-        <span class="doc-generator">single-html-export v${this.escapeHtml(version)}</span>
+        <span class="doc-generator">regulus-html-export v${this.escapeHtml(version)}</span>
       </div>
       ${metaChipsHtml}
     </header>

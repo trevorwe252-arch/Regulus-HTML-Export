@@ -1,4 +1,4 @@
-# Single HTML Export
+# Regulus HTML Export
 
 Export any note as a **single, self-contained HTML file** — no internet, no asset folder, no external dependencies. Open it anywhere, share it with anyone.
 
@@ -72,15 +72,15 @@ Nothing is sent anywhere: the plugin makes no network requests, and an exported 
 
 ## Installation
 
-**From the community plugin directory** (once approved): Settings → Community plugins → Browse → search "Single HTML Export".
+**From the community plugin directory** (once approved): Settings → Community plugins → Browse → search "Regulus HTML Export".
 
-**With BRAT**: add `DDEOK/Obsidian-Single-HTML-Export` in [BRAT](https://github.com/TfTHacker/obsidian42-brat).
+**With BRAT**: add `trevorwe252-arch/Obsidian-Single-HTML-Export` in [BRAT](https://github.com/TfTHacker/obsidian42-brat).
 
-**Manually**: download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/DDEOK/Obsidian-Single-HTML-Export/releases) into `<vault>/.obsidian/plugins/single-html-export/`.
+**Manually**: download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/trevorwe252-arch/Obsidian-Single-HTML-Export/releases) into `<vault>/.obsidian/plugins/regulus-html-export/`.
 
 ## Development
 
-The plugin is a single plain-JavaScript file — no build step. Clone the repo, edit `main.js`, then copy `main.js`, `manifest.json`, and `styles.css` into `<vault>/.obsidian/plugins/single-html-export/` and reload the plugin.
+The plugin is a single plain-JavaScript file — no build step. Clone the repo, edit `main.js`, then copy `main.js`, `manifest.json`, and `styles.css` into `<vault>/.obsidian/plugins/regulus-html-export/` and reload the plugin.
 
 Two platform notes for contributors:
 
@@ -99,4 +99,4 @@ Syntax highlighting reuses the Prism token classes Obsidian emits, and Mermaid d
 
 ## License
 
-[MIT](LICENSE) © [DDEOK](https://github.com/DDEOK)
+Distributed under the [MIT License](LICENSE). This derivative is based on [DDEOK's original Single HTML Export](https://github.com/DDEOK/Obsidian-Single-HTML-Export); the original copyright notice is retained in the licence file.
