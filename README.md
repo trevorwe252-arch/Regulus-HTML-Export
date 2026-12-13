@@ -74,9 +74,9 @@ Nothing is sent anywhere: the plugin makes no network requests, and an exported 
 
 **From the community plugin directory** (once approved): Settings → Community plugins → Browse → search "Regulus HTML Export".
 
-**With BRAT**: add `trevorwe252-arch/Obsidian-Single-HTML-Export` in [BRAT](https://github.com/TfTHacker/obsidian42-brat).
+**With BRAT**: add `trevorwe252-arch/Regulus-HTML-Export` in [BRAT](https://github.com/TfTHacker/obsidian42-brat).
 
-**Manually**: download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/trevorwe252-arch/Obsidian-Single-HTML-Export/releases) into `<vault>/.obsidian/plugins/regulus-html-export/`.
+**Manually**: download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/trevorwe252-arch/Regulus-HTML-Export/releases) into `<vault>/.obsidian/plugins/regulus-html-export/`.
 
 ## Development
 

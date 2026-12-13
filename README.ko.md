@@ -74,9 +74,9 @@ iOS 파일 앱 미리보기나 단순 HTML 뷰어 앱은 JavaScript를 실행하
 
 **커뮤니티 플러그인 목록에서** (승인 후): 설정 → 커뮤니티 플러그인 → 탐색 → "Regulus HTML Export" 검색.
 
-**BRAT으로**: [BRAT](https://github.com/TfTHacker/obsidian42-brat)에 `trevorwe252-arch/Obsidian-Single-HTML-Export` 추가.
+**BRAT으로**: [BRAT](https://github.com/TfTHacker/obsidian42-brat)에 `trevorwe252-arch/Regulus-HTML-Export` 추가.
 
-**수동으로**: [최신 릴리스](https://github.com/trevorwe252-arch/Obsidian-Single-HTML-Export/releases)에서 `main.js`, `manifest.json`, `styles.css`를 받아 `<볼트>/.obsidian/plugins/regulus-html-export/` 에 넣습니다.
+**수동으로**: [최신 릴리스](https://github.com/trevorwe252-arch/Regulus-HTML-Export/releases)에서 `main.js`, `manifest.json`, `styles.css`를 받아 `<볼트>/.obsidian/plugins/regulus-html-export/` 에 넣습니다.
 
 ## 개발
 
