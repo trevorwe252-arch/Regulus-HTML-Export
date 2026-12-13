@@ -25,6 +25,7 @@ jobs:
         run: |
           TAG="${GITHUB_REF#refs/tags/}"
           MANIFEST=$(node -p "require('./manifest.json').version")
+          node --check main.js
           if [ "$TAG" != "$MANIFEST" ]; then
             echo "tag $TAG != manifest.json $MANIFEST"
             exit 1

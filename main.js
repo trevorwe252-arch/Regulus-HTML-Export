@@ -34,7 +34,7 @@ const BODY_FONT_STACK =
  */
 const STRINGS = {
   en: {
-    cmdExport: 'Export to Regulus HTML',
+    cmdExport: 'Export note to HTML',
     cmdDiagnose: 'Diagnose export options',
     cmdSweep: 'Clean up exported HTML in the vault',
     converting: (name) => `Rendering '${name}' to HTML…`,
@@ -121,7 +121,7 @@ const STRINGS = {
   },
 
   ko: {
-    cmdExport: 'Regulus HTML로 내보내기',
+    cmdExport: '노트를 HTML로 내보내기',
     cmdDiagnose: '모바일 공유 수단 진단',
     cmdSweep: '볼트에 남은 내보낸 HTML 정리',
     converting: (name) => `'${name}' HTML 변환 중…`,
@@ -400,7 +400,7 @@ class RegulusHtmlExportPlugin extends Plugin {
 
     // 3. 커맨드 팔레트 등록
     this.addCommand({
-      id: 'export-current-file-to-regulus-html',
+      id: 'export-current-file-to-html',
       name: t('cmdExport'),
       checkCallback: (checking) => {
         const activeFile = this.app.workspace.getActiveFile();
@@ -635,6 +635,8 @@ class RegulusHtmlExportPlugin extends Plugin {
     // 공유를 허용하는 자리다. 넘긴 사본은 **다음 내보내기 시작에** 지운다 — 공유 직후에
     // 지우면 아직 복사 중인 수신 앱의 첨부가 깨진다(시트가 닫힌 것이 전송이 끝난 것은 아니다).
     const log = [];
+    // Clean up files left by the previous plugin ID as well as this version's cache.
+    await this.purgeCapacitorCacheDir('single-html-export');
     await this.purgeCapacitorCacheDir(EXPORT_CACHE_DIR);
     const uri = await this.writeToCapacitorDir(`${EXPORT_CACHE_DIR}/${fileName}`, fullHtml, 'CACHE', log);
     if (!uri) {

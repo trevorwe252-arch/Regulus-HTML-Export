@@ -27,7 +27,7 @@ Works on **desktop and mobile**, including a native share sheet on iOS.
 
 ## Usage
 
-1. Open a note, then run **Export to Regulus HTML** from:
+1. Open a note, then run **Export note to HTML** from:
    - the command palette,
    - the file explorer / tab context menu, or
    - the editor context menu.
