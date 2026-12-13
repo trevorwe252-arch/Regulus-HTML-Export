@@ -1,11 +1,17 @@
 name: Release
 
 # A version tag creates a GitHub release with the three files Obsidian expects.
-# This plugin is plain JavaScript and does not require a bundling step.
+# The manual trigger can publish an already-created tag if the push event did not start a run.
 on:
   push:
     tags:
       - '*'
+  workflow_dispatch:
+    inputs:
+      release_version:
+        description: Existing Git tag to publish (for example, 1.0.1)
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -18,12 +24,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_version || github.ref }}
 
       - name: Check manifest version matches the tag
+        env:
+          RELEASE_VERSION: ${{ inputs.release_version || github.ref_name }}
         run: |
-          TAG="${GITHUB_REF#refs/tags/}"
+          TAG="$(git describe --tags --exact-match HEAD)"
           MANIFEST=$(node -p "require('./manifest.json').version")
           node --check main.js
+          if [ "$TAG" != "$RELEASE_VERSION" ]; then
+            echo "checked out tag $TAG != requested release $RELEASE_VERSION"
+            exit 1
+          fi
           if [ "$TAG" != "$MANIFEST" ]; then
             echo "tag $TAG != manifest.json $MANIFEST"
             exit 1
@@ -40,8 +54,9 @@ jobs:
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.release_version || github.ref_name }}
         run: |
-          gh release create "${GITHUB_REF#refs/tags/}" \
-            --title "${GITHUB_REF#refs/tags/}" \
+          gh release create "$RELEASE_VERSION" \
+            --title "$RELEASE_VERSION" \
             --generate-notes \
             main.js manifest.json styles.css
