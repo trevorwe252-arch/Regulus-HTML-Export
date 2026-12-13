@@ -1,8 +1,7 @@
 name: Release
 
-# 태그를 밀면 릴리스를 만들고 배포 파일 셋을 붙인다. 옵시디언 커뮤니티 목록은 릴리스 자산에서
-# main.js · manifest.json · styles.css 를 그대로 내려받으므로 이름이 정확해야 한다.
-# 빌드 단계가 없는 것은 이 플러그인이 번들러 없이 순수 JS 한 파일이기 때문이다.
+# A version tag creates a GitHub release with the three files Obsidian expects.
+# This plugin is plain JavaScript and does not require a bundling step.
 on:
   push:
     tags:
@@ -10,10 +9,9 @@ on:
 
 permissions:
   contents: write
-  # 아래 둘은 아티팩트 증명(provenance attestation)을 만들기 위한 것이다 — 서명에 쓰는
-  # 짧은 수명의 OIDC 토큰(id-token)과 증명 기록 권한(attestations).
   id-token: write
   attestations: write
+  artifact-metadata: write
 
 jobs:
   release:
@@ -31,11 +29,8 @@ jobs:
             exit 1
           fi
 
-      # 배포 파일이 «이 저장소의 이 워크플로에서 나왔다»는 것을 서명으로 남긴다. 플러그인은
-      # 빌드 없이 파일을 그대로 올리는 구조라 자산이 바꿔치기돼도 눈으로는 구별되지 않는데,
-      # 증명이 있으면 `gh attestation verify` 로 출처를 검증할 수 있다.
       - name: Attest release assets
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest@v4
         with:
           subject-path: |
             main.js
