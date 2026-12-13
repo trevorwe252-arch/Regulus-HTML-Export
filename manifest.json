@@ -1,7 +1,7 @@
 {
   "id": "regulus-html-export",
   "name": "Regulus HTML Export",
-  "version": "1.0",
+  "version": "1.0.0",
   "minAppVersion": "0.15.0",
   "description": "Export notes as self-contained HTML files for offline viewing and sharing.",
   "author": "Regulus",
