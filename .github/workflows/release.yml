@@ -31,6 +31,8 @@ jobs:
         env:
           RELEASE_VERSION: ${{ inputs.release_version || github.ref_name }}
         run: |
+          git fetch --force origin "refs/tags/$RELEASE_VERSION:refs/tags/$RELEASE_VERSION"
+          git checkout --detach "refs/tags/$RELEASE_VERSION"
           TAG="$(git describe --tags --exact-match HEAD)"
           MANIFEST=$(node -p "require('./manifest.json').version")
           node --check main.js
