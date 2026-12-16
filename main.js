@@ -88,7 +88,6 @@ const STRINGS = {
     logWriteFailed: (dir, why) => `${dir} write failed (${why})`,
 
     docLang: 'en',
-    docExportedAt: 'Exported',
     docThemeToggle: 'Toggle theme',
     docPageControls: 'Page controls',
     docOpenMermaid: 'Open diagram viewer',
@@ -175,7 +174,6 @@ const STRINGS = {
     logWriteFailed: (dir, why) => `${dir} 쓰기 실패(${why})`,
 
     docLang: 'ko',
-    docExportedAt: '내보낸 시각',
     docThemeToggle: '테마 전환',
     docPageControls: '페이지 도구',
     docOpenMermaid: '다이어그램 크게 보기',
@@ -1517,9 +1515,6 @@ ${list} {
    * Standalone HTML 전체 문서 조립
    */
   generateFullHtmlDoc(title, bodyContent, frontmatter = null, snippetCss = '', progressDocumentId = 'document') {
-    // 시각 표기도 문서 언어를 따른다 — 본문이 영어인데 날짜만 「2026. 8. 23. 오전 11:12:36」로
-    // 나오면 그 자리에서 만든 사람의 언어가 새어 나온다.
-    const now = new Date().toLocaleString(currentLang() === 'ko' ? 'ko-KR' : 'en-US');
     const metaChipsHtml = this.buildMetaChipsHtml(frontmatter);
     // 만든 판을 산출물에 박아 둔다. 이게 없으면 «지금 보는 이 파일이 어느 빌드인가»를
     // 알 길이 없어, 고친 뒤에도 옛 산출물을 보고 판정하게 된다(실제로 두 번 그랬다).
@@ -1558,10 +1553,6 @@ ${this.getJellyStyles()}
     <header class="doc-header">
       <div class="doc-header-top">
         <h1 class="doc-title">${this.escapeHtml(title)}</h1>
-      </div>
-      <div class="doc-meta">
-        <span>${t('docExportedAt')}: ${now}</span>
-        <span class="doc-generator">regulus-html-export v${this.escapeHtml(version)}</span>
       </div>
       ${metaChipsHtml}
     </header>
@@ -1752,7 +1743,7 @@ ${this.getClientScripts(progressDocumentId)}
       justify-content: space-between;
       align-items: flex-start;
       gap: 16px;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0;
     }
 
     .doc-floating-actions {
@@ -1824,23 +1815,6 @@ ${this.getClientScripts(progressDocumentId)}
       color: var(--jelly-text-default);
       letter-spacing: -0.025em;
       word-break: break-word;
-    }
-
-    .doc-meta {
-      font-size: 0.8rem;
-      color: var(--jelly-text-muted);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* 생성기 판 표기 — 읽는 데 방해되지 않게 흐리게 두되, 눈으로도 찾을 수 있어야 한다.
-       기계는 <meta name="generator"> 를 보고 사람은 이 줄을 본다. */
-    .doc-meta .doc-generator {
-      font-size: 0.72rem;
-      color: var(--jelly-text-subtle);
-      font-variant-numeric: tabular-nums;
     }
 
     .doc-chips-bar {
