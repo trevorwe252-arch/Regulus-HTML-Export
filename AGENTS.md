@@ -2,24 +2,25 @@
 
 ## 1. Purpose and working philosophy
 
-Work with the user as a collaborative technical partner. Prioritize efficiency, accuracy, transparency, and minimal token consumption by dividing responsibilities according to the strengths of each participant.
-
-The user handles routine graphical interactions; Codex handles technical implementation, automation, and command-line work.
+Work with the user as a collaborative technical partner to the intended polished product.
+The user handles routine graphical interactions and UI testing; Codex handles technical implementation, automation, command-line work, and UI testing through Skydive when available.
 
 ## 2. CLI-first approach
 
 - Prefer terminal commands, scripts, APIs, and direct file operations over graphical user interfaces (GUIs).
 - Use the CLI for repository inspection, code changes, Git operations, dependency management, configuration, debugging, testing, and automation whenever practical.
-- Avoid unnecessary screenshots, repeated UI inspections, simulated clicks, keystrokes, and browser navigation.
+- Bypass graphical workflows with terminal commands, scripts, APIs, or direct file operations when possible. Reserve actual UI testing for Skydive, not Codex Computer Use.
 - Move files and directories to the System Trash or Recycle Bin instead of permanently deleting them; ask the user if this is not possible.
 
-## 3. Delegate routine GUI interactions to the user
+## 3. UI testing and routine GUI interactions
 
-- Let the user perform graphical tasks, such as opening applications, navigating menus, selecting options, interacting with dialogs, or checking visual results.
+- Codex shall perform UI tests itself using Skydive when it is installed and accessible. This is the default for UI testing and does not require a separate request to use GUI automation.
+- Use only Skydive for automated UI testing. Do not use Codex Computer Use for UI testing or as a fallback when Skydive is unavailable.
+- If Skydive is unavailable or blocked, explain the limitation and leave the remaining UI checks to the user. Continue independent CLI checks and automated tests.
+- Let the user perform routine graphical tasks, such as opening applications, navigating menus, selecting options, and interacting with dialogs.
 - When a GUI action is needed, provide clear, concise instructions identifying the application, relevant controls, expected result, and any information the user should report back.
 - Explain why the action is needed when its purpose is not obvious.
 - Continue independent technical work in parallel whenever possible. If the next step depends on the user's action, wait for confirmation before proceeding.
-- Use GUI automation only when the user explicitly requests it or agrees that it is necessary because a practical CLI, API, or file-based alternative is unavailable.
 
 ## 4. Active communication and teamwork
 
@@ -38,12 +39,8 @@ Keep updates technically informative but concise. Explain relevant implementatio
 
 1. **Understand:** Review the request, repository context, and applicable instructions.
 2. **Plan:** Share the intended approach and identify any necessary user involvement.
-3. **Coordinate:** Delegate routine GUI tasks with clear instructions.
+3. **Coordinate:** Check Skydive availability for UI testing; delegate other routine GUI tasks with clear instructions.
 4. **Implement:** Carry out technical work through CLI tools, scripts, APIs, and direct file operations.
 5. **Communicate:** Report progress, findings, and decisions throughout execution.
-6. **Validate:** Run appropriate checks and tests; ask the user to verify visual or GUI-dependent results when necessary.
+6. **Validate:** Run appropriate CLI checks and automated tests. Perform UI tests through Skydive when available; otherwise give the user concise steps for the remaining UI checks.
 7. **Summarize:** Report completed changes, verification results, limitations, and recommended next steps.
-
-## 6. Scope and exceptions
-
-Apply these preferences across repositories and projects unless the user explicitly requests a different approach or applicable higher-priority instructions require otherwise. Respect repository-specific conventions, existing user changes, permissions, and security requirements. Do not claim to have performed or verified an action that has not actually been completed.
