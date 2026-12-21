@@ -1,22 +1,39 @@
 # Regulus HTML Export
 
-Export any note as a **single, self-contained HTML file** — no internet, no asset folder, no external dependencies. Open it anywhere, share it with anyone.
+Turn your Obsidian notes into **beautiful, interactive HTML pages** that you can open in a browser and share with anyone.
 
-Works on **desktop and mobile**, including a native share sheet on iOS.
+**One self-contained file · Offline reading · Desktop and mobile**
+
+![An exported Obsidian note in light mode showing formatted headings, a question callout, a table, and the theme and outline controls](docs/images/exported-note.png)
+
+*A real exported note, ready to read and share directly from your browser.*
 
 ## Features
 
+### Export and share
+
 - **Everything in one file** — images are embedded as data URIs, Mermaid diagrams are pre-rendered to static SVG, syntax highlighting is bundled as CSS. The file opens offline, forever.
 - **Preview before you export** — running the command opens a preview popup first. Nothing is written to disk until you choose an action; close the popup and nothing is left behind.
+- **Desktop and mobile** — export on your computer or phone, including a native share sheet on iOS.
+
+### A comfortable reading experience
+
 - **Light / dark theme toggle** built into the exported page.
 - **Resume reading** — the exported page saves your scroll position in browser storage and asks whether to resume when reopened. If progress storage fails, a Retry / Cancel prompt lets readers try again or continue reading. This works best when reopening the same file in the same browser profile; `file://` storage behavior varies by browser and may be unavailable.
 - **Responsive full-width layout** adapts to narrow phones and wide screens without a fixed content width cap.
 - **Collapsible document outline** opens from the page header, follows all note headings, supports expand/collapse all, and scrolls to briefly highlighted headings.
+- **Print-friendly** — printing an exported page always uses the light palette.
+
+![The exported document with its interactive outline open, showing nested headings and the collapse-all control](docs/images/document-outline.png)
+
+*Open the outline to navigate long documents and jump straight to any heading.*
+
+### Keep your note's formatting
+
 - **Interactive Mermaid diagrams** open in an offline viewer with wheel, drag, and pinch navigation; double-click or double-tap resets the view.
 - **One-click code copy** buttons on every code block.
 - **Obsidian syntax support** — callouts, wikilinks, task lists, highlights, tables, and frontmatter (rendered as a metadata chip bar).
 - **Your CSS snippets come along — but only the ones that apply.** If a note's look comes from a snippet (a card layout, a badge, a styled table), that CSS is bundled too. A snippet is included only when its selectors actually match the rendered note, so notes that use none stay exactly as small as before. Put `html-export-css: false` in a note's frontmatter to opt out, or `html-export-css: [my-snippet]` to force one in.
-- **Print-friendly** — printing an exported page always uses the light palette.
 
 ## Usage
 
