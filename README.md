@@ -67,18 +67,6 @@ Nothing is sent anywhere: the plugin makes no network requests, and an exported 
 
 **From the community plugin directory** (once approved): Settings → Community plugins → Browse → search "Regulus HTML Export".
 
-**With BRAT**: add `trevorwe252-arch/Regulus-HTML-Export` in [BRAT](https://github.com/TfTHacker/obsidian42-brat).
-
-**Manually**: download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/trevorwe252-arch/Regulus-HTML-Export/releases) into `<vault>/.obsidian/plugins/regulus-html-export/`.
-
-## Development
-
-The plugin is a single plain-JavaScript file — no build step. Clone the repo, edit `main.js`, then copy `main.js`, `manifest.json`, and `styles.css` into `<vault>/.obsidian/plugins/regulus-html-export/` and reload the plugin.
-
-Two platform notes for contributors:
-
-- Desktop export uses the standard browser download API; no Node.js or Electron modules are required.
-- Android file access uses the Capacitor `Filesystem` bridge exposed by the Obsidian mobile app, feature-detected at runtime. When it's absent the plugin degrades to preview-only.
 ## Acknowledgements
 
 This plugin bundles or references the following third-party work. The same notices are embedded in every exported HTML file.
